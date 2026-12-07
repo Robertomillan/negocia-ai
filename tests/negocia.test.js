@@ -27,5 +27,17 @@ for(const t of ['seis vezes','em 6 vezes','6x']){
   offer(t,null);                           // sem preço anterior, não inventa um
   check(`${t}: nenhum valor extraído`,()=>assert.deepStrictEqual([...c.extractOffers(t,neg())],[]));
 }
+// correção do valor lido (última mensagem)
+const run=code=>vm.runInContext(code,c);
+const ultimo=()=>JSON.parse(JSON.stringify(run('getCurrent().events.at(-1)')));
+const cenario=(eventos)=>{store[run('DBKEY')]=JSON.stringify({negotiations:[{...neg(eventos),id:'t',diagnosis:{bargaining:'Baixo',anchor:40000},chat:[]}],profile:{}});run("state.currentId='t';state.route='copilot';state.chat=[{role:'counterparty',text:'x'},{role:'tool-counterparty',text:'Preço percebido: R$ 80.000'}];state.lastAnalysis=null")};
+const lida=()=>({speaker:'counterparty',text:'O carro tem 80000 km, faço por 55 mil',analysis:{offer:80000},structure:{quantity:null}});
+
+check('corrigir troca o valor gravado e refaz a análise',()=>{cenario([lida()]);assert.strictEqual(c.corrigirLeitura(55000),true);const e=ultimo();assert.strictEqual(e.analysis.offer,55000);assert.strictEqual(e.text,lida().text);assert.strictEqual(e.corrigido,true);assert.ok(!JSON.stringify(e.analysis).includes('80.000'))});
+check('"não é oferta" remove o valor',()=>{cenario([lida()]);c.corrigirLeitura(null);const e=ultimo();assert.strictEqual(e.analysis.offer??null,null);assert.ok(!JSON.stringify(e.analysis).includes('80.000'))});
+check('corrige também a minha mensagem',()=>{cenario([{speaker:'me',text:'Tenho 2 carros, pago 42 mil',offer:2000,structure:{quantity:null}}]);c.corrigirLeitura(42000);assert.strictEqual(ultimo().offer,42000)});
+check('valor corrigido vira o aviso no chat',()=>{cenario([lida()]);c.corrigirLeitura(55000);const t=run('state.chat.at(-1).text');assert.ok(t.includes('55.000')&&!t.includes('80.000'),t)});
+check('valor inválido não altera nada',()=>{cenario([lida()]);for(const v of [0,-5,50,NaN])assert.strictEqual(c.corrigirLeitura(v),false);assert.strictEqual(ultimo().analysis.offer,80000)});
+
 console.log(fails?`\n${fails} falha(s)`:'\ntudo passou');
 process.exitCode=fails?1:0;
