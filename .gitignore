@@ -1,0 +1,9 @@
+# chaves de assinatura e senhas nunca entram no repositorio
+*.jks
+*.keystore
+*.p12
+*.pem
+*CHAVE*
+*.b64
+*.aab
+*.apk
