@@ -39,5 +39,10 @@ check('corrige também a minha mensagem',()=>{cenario([{speaker:'me',text:'Tenho
 check('valor corrigido vira o aviso no chat',()=>{cenario([lida()]);c.corrigirLeitura(55000);const t=run('state.chat.at(-1).text');assert.ok(t.includes('55.000')&&!t.includes('80.000'),t)});
 check('valor inválido não altera nada',()=>{cenario([lida()]);for(const v of [0,-5,50,NaN])assert.strictEqual(c.corrigirLeitura(v),false);assert.strictEqual(ultimo().analysis.offer,80000)});
 
+// alvo e limite coerentes no cadastro
+const cria=(type,target,limit)=>{store[run('DBKEY')]=JSON.stringify({negotiations:[],profile:{}});c.alert=()=>{};run(`state.route='new';state.wizard={step:4,data:{type:'${type}',title:'t',asking:'100000',target:'${target}',limit:'${limit}'}}`);run('finishWizard()');return JSON.parse(store[run('DBKEY')]).negotiations.length};
+for(const [tipo,alvo,limite,aceita] of [['product',80000,75000,0],['product',80000,85000,1],['product',80000,80000,1],['sale',90000,95000,0],['sale',90000,85000,1],['salary',90000,95000,0]])
+  check(`${tipo}: alvo ${alvo}, limite ${limite} ${aceita?'aceita':'recusa'}`,()=>assert.strictEqual(cria(tipo,alvo,limite),aceita));
+
 console.log(fails?`\n${fails} falha(s)`:'\ntudo passou');
 process.exitCode=fails?1:0;

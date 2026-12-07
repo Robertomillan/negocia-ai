@@ -26,6 +26,8 @@ on:
       - 'context-engine-v101.js'
       - 'closure-guard-v106.js'
       - 'read-confirm-v109.js'
+      - 'ux-v110.js'
+      - 'ux-v110.css'
       - '.github/workflows/build-negocia-play.yml'
   workflow_dispatch:
 
@@ -89,10 +91,10 @@ jobs:
           mkdir -p "$ASSET_DIR/assets"
           cp index.html privacy.html "$ASSET_DIR/"
           cp assets/negocia-icon.webp "$ASSET_DIR/assets/"
-          cp styles-v091.css ux-v093.css history-detail-v097.css "$ASSET_DIR/"
+          cp styles-v091.css ux-v093.css history-detail-v097.css ux-v110.css "$ASSET_DIR/"
           cp brand-v091.js app-core-v091.js app-strategy-v091.js app-engine-v091.js app-ui-v091.js "$ASSET_DIR/"
           cp commercial-structure-v092.js ux-tone-v093.js robust-v094.js robust-v0941.js "$ASSET_DIR/"
-          cp materials-v095.js status-history-v096.js history-detail-v097.js context-engine-v101.js closure-guard-v106.js read-confirm-v109.js "$ASSET_DIR/"
+          cp materials-v095.js status-history-v096.js history-detail-v097.js context-engine-v101.js closure-guard-v106.js read-confirm-v109.js ux-v110.js "$ASSET_DIR/"
 
       - name: Test web engine
         run: node tests/negocia.test.js

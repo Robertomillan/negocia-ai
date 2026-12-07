@@ -1,0 +1,10 @@
+/* barra de mensagem fixa: só quem falou + texto, para sobrar tela */
+.copilotbox{position:fixed!important;left:50%;bottom:var(--android-safe-bottom,0px)!important;transform:translateX(-50%);width:min(520px,100%);box-sizing:border-box;z-index:45;margin:0!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #DCE6ED}
+.copilotbox > .tiny{display:none}
+.copilotbox .speakerbar{margin:0 0 6px}
+.copilotbox textarea{min-height:44px!important;height:44px}
+.page:has(.copilotbox){padding-bottom:170px!important}
+body.android-keyboard .copilotbox{bottom:0!important}
+.analise-completa{margin:12px 0}
+.analise-completa summary{cursor:pointer;font-weight:800;padding:12px 4px}
+.encerrar{margin:4px 0 8px}
